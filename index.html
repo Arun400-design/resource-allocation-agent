@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Floor Resource Allocation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-block">
+        <span class="brand-mark">SF</span>
+        <div>
+          <h1>Shop Floor Allocation</h1>
+          <p>Plant A - Line 3</p>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="workorders">Work Orders</button>
+        <button class="nav-item" data-view="allocation">Allocation Board</button>
+        <button class="nav-item" data-view="operators">Operators</button>
+        <button class="nav-item" data-view="machines">Machines</button>
+        <button class="nav-item" data-view="materials">Materials</button>
+        <button class="nav-item" data-view="monitoring">Monitoring</button>
+        <button class="nav-item" data-view="kpis">KPIs</button>
+        <button class="nav-item" data-view="alerts">Alerts</button>
+        <button class="nav-item" data-view="admin">Admin</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot ok"></span>
+        <span>ERP sync healthy</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+        <div>
+          <p class="eyebrow">Supervisor Command Center</p>
+          <h2 id="view-title">Dashboard</h2>
+        </div>
+        <div class="topbar-actions">
+          <span class="live-pill"><span class="status-dot ok"></span><span id="last-update">Live 09:42:18</span></span>
+          <button class="primary-action" data-view-shortcut="allocation">New Allocation</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboard" aria-labelledby="dashboard-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Today at a glance</p>
+            <h3 id="dashboard-heading">Supervisor Dashboard</h3>
+          </div>
+          <span class="badge warning">3 items need action</span>
+        </div>
+
+        <div class="kpi-grid compact-kpis">
+          <article class="metric-card"><span>Utilization</span><strong>84%</strong><small>Resources in use</small></article>
+          <article class="metric-card"><span>Throughput</span><strong>1,248</strong><small>Units today</small></article>
+          <article class="metric-card"><span>Delay Risk</span><strong>3</strong><small>Orders at risk</small></article>
+          <article class="metric-card"><span>Downtime</span><strong>42m</strong><small>Open equipment loss</small></article>
+        </div>
+
+        <div class="two-column">
+          <article class="panel">
+            <div class="panel-header">
+              <h4>Priority Work</h4>
+              <span class="badge neutral">Top 3</span>
+            </div>
+            <div class="compact-list">
+              <div><strong>WO-1057</strong><span>Pump Cover</span><span class="badge alert">Unassigned</span></div>
+              <div><strong>WO-1052</strong><span>Valve Assembly</span><span class="badge warning">Material risk</span></div>
+              <div><strong>WO-1048</strong><span>Rotor Housing</span><span class="badge progress">Running</span></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <h4>Action Queue</h4>
+              <span class="badge warning">Now</span>
+            </div>
+            <div class="signal-grid simple-list">
+              <div><strong>Assign</strong><span>WO-1057 needs operator, machine, material.</span></div>
+              <div><strong>Resolve</strong><span>MAT-442 shortage affects WO-1052.</span></div>
+              <div><strong>Repair</strong><span>PRS-12 is down and blocking press work.</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="workorders" aria-labelledby="workorders-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Only what supervisors need</p>
+            <h3 id="workorders-heading">Work Orders</h3>
+          </div>
+          <button class="primary-action">Create Work Order</button>
+        </div>
+        <div class="table-wrap lean-table">
+          <table>
+            <thead><tr><th>Work Order</th><th>Status</th><th>Priority</th><th>Next Action</th></tr></thead>
+            <tbody>
+              <tr><td><strong>WO-1057</strong><span>Pump Cover</span></td><td><span class="badge alert">Planned</span></td><td>High</td><td>Allocate bundle</td></tr>
+              <tr><td><strong>WO-1052</strong><span>Valve Assembly</span></td><td><span class="badge progress">Released</span></td><td>Critical</td><td>Resolve material</td></tr>
+              <tr><td><strong>WO-1048</strong><span>Rotor Housing</span></td><td><span class="badge progress">In Progress</span></td><td>High</td><td>Monitor</td></tr>
+              <tr><td><strong>WO-1060</strong><span>Mount Plate</span></td><td><span class="badge neutral">On Hold</span></td><td>Normal</td><td>Wait for press</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" id="allocation" aria-labelledby="allocation-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Drag cards into active allocations</p>
+            <h3 id="allocation-heading">Allocation Board</h3>
+          </div>
+          <span class="badge warning" id="conflict-count">3 conflicts detected</span>
+        </div>
+
+        <div class="allocation-layout">
+          <div class="board" aria-label="Allocation board">
+            <article class="board-column">
+              <header><h4>Work</h4><span>Needs resources</span></header>
+              <div class="card draggable" draggable="true" data-card="WO-1057" data-type="work order"><strong>WO-1057</strong><span>Pump Cover</span><span class="badge alert">Unassigned</span></div>
+              <div class="card draggable" draggable="true" data-card="WO-1052" data-type="work order"><strong>WO-1052</strong><span>Valve Assembly</span><span class="badge warning">Shortage</span></div>
+            </article>
+
+            <article class="board-column">
+              <header><h4>Operators</h4><span>Availability</span></header>
+              <div class="card draggable recommended" draggable="true" data-card="Ana Rios" data-type="operator"><strong>Ana Rios</strong><span>CNC, Heat Treat</span><span class="badge good">Best fit</span></div>
+              <div class="card blocked" draggable="false"><strong>Mira Chen</strong><span>CNC</span><span class="badge alert">Absent</span></div>
+            </article>
+
+            <article class="board-column">
+              <header><h4>Machines</h4><span>Status</span></header>
+              <div class="card draggable recommended" draggable="true" data-card="CNC-07" data-type="machine"><strong>CNC-07</strong><span>Line 3</span><span class="badge good">Available</span></div>
+              <div class="card blocked" draggable="false"><strong>PRS-12</strong><span>Press</span><span class="badge alert">Down</span></div>
+            </article>
+
+            <article class="board-column">
+              <header><h4>Materials</h4><span>Readiness</span></header>
+              <div class="card draggable recommended" draggable="true" data-card="MAT-118" data-type="material"><strong>MAT-118</strong><span>Alloy Blank</span><span class="badge good">Ready</span></div>
+              <div class="card draggable" draggable="true" data-card="MAT-442" data-type="material"><strong>MAT-442</strong><span>Seal Kit</span><span class="badge alert">Short</span></div>
+            </article>
+
+            <article class="board-column active-dropzone" id="dropzone">
+              <header><h4>Active</h4><span>Drop here</span></header>
+              <div class="allocation-card">
+                <strong>WO-1048</strong>
+                <span>Drew Patel - CNC-03 - MAT-118</span>
+                <span class="badge progress">Running</span>
+              </div>
+            </article>
+          </div>
+
+          <aside class="recommendation-panel">
+            <h4>Recommended Bundle</h4>
+            <p class="score">94%</p>
+            <div class="explain-list">
+              <span>Ana Rios has the needed skills.</span>
+              <span>CNC-07 is available now.</span>
+              <span>MAT-118 has enough stock.</span>
+            </div>
+            <button class="primary-action" id="apply-recommendation">Apply Bundle</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="operators" aria-labelledby="operators-heading">
+        <div class="section-heading"><div><p class="eyebrow">People capacity</p><h3 id="operators-heading">Operators</h3></div><span class="badge good">4 available</span></div>
+        <div class="card-grid compact-cards">
+          <article class="person-card"><strong>Ana Rios</strong><span>CNC, Heat Treat</span><span class="badge good">Available</span></article>
+          <article class="person-card"><strong>Drew Patel</strong><span>Assembly, Torque</span><span class="badge progress">On task</span></article>
+          <article class="person-card"><strong>Mira Chen</strong><span>CNC</span><span class="badge alert">Absent</span></article>
+          <article class="person-card"><strong>Luis Meyer</strong><span>Press, Inspect</span><span class="badge neutral">Shift B</span></article>
+        </div>
+      </section>
+
+      <section class="view" id="machines" aria-labelledby="machines-heading">
+        <div class="section-heading"><div><p class="eyebrow">Equipment status</p><h3 id="machines-heading">Machines</h3></div><span class="badge warning">1 down</span></div>
+        <div class="card-grid compact-cards">
+          <article class="person-card"><strong>CNC-07</strong><span>Line 3</span><span class="badge good">Available</span></article>
+          <article class="person-card"><strong>ASM-22</strong><span>Assembly</span><span class="badge progress">Idle</span></article>
+          <article class="person-card"><strong>PRS-12</strong><span>Press</span><span class="badge alert">Breakdown</span></article>
+          <article class="person-card"><strong>HT-04</strong><span>Heat Treat</span><span class="badge neutral">Maintenance</span></article>
+        </div>
+      </section>
+
+      <section class="view" id="materials" aria-labelledby="materials-heading">
+        <div class="section-heading"><div><p class="eyebrow">Material readiness</p><h3 id="materials-heading">Materials</h3></div><button class="primary-action">Reserve</button></div>
+        <div class="table-wrap lean-table">
+          <table>
+            <thead><tr><th>Material</th><th>Available</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><strong>MAT-118</strong><span>Alloy Blank</span></td><td>1,240</td><td><span class="badge good">Ready</span></td><td>Reserve</td></tr>
+              <tr><td><strong>MAT-442</strong><span>Seal Kit</span></td><td>42</td><td><span class="badge alert">Shortage</span></td><td>Expedite</td></tr>
+              <tr><td><strong>MAT-205</strong><span>Fasteners</span></td><td>8,400</td><td><span class="badge progress">Available</span></td><td>Reserve</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" id="monitoring" aria-labelledby="monitoring-heading">
+        <div class="section-heading"><div><p class="eyebrow">Live shop floor state</p><h3 id="monitoring-heading">Monitoring</h3></div><span class="badge progress">Simulated live</span></div>
+        <div class="monitor-grid compact-kpis">
+          <article><strong>Active Orders</strong><span class="big-number">12</span><small>3 at risk</small></article>
+          <article><strong>Operators Free</strong><span class="big-number">4</span><small>1 absence</small></article>
+          <article><strong>Machines Free</strong><span class="big-number">6</span><small>1 down</small></article>
+          <article><strong>Shortages</strong><span class="big-number">2</span><small>Open</small></article>
+        </div>
+        <div class="timeline panel">
+          <h4>Latest Events</h4>
+          <div id="event-stream">
+            <p><span>09:42</span> WO-1057 flagged as delay risk.</p>
+            <p><span>09:39</span> PRS-12 marked breakdown.</p>
+            <p><span>09:33</span> MAT-442 shortage sent to coordinator.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="kpis" aria-labelledby="kpis-heading">
+        <div class="section-heading"><div><p class="eyebrow">Plant manager view</p><h3 id="kpis-heading">KPIs</h3></div><span class="badge good">OEE 81%</span></div>
+        <div class="trend-layout">
+          <article class="panel"><h4>Output Trend</h4><div class="mini-chart"><span style="height:44%"></span><span style="height:60%"></span><span style="height:72%"></span><span style="height:65%"></span><span style="height:88%"></span><span style="height:82%"></span></div></article>
+          <article class="panel"><h4>Downtime</h4><div class="mini-chart danger"><span style="height:22%"></span><span style="height:34%"></span><span style="height:18%"></span><span style="height:46%"></span><span style="height:29%"></span><span style="height:15%"></span></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="alerts" aria-labelledby="alerts-heading">
+        <div class="section-heading"><div><p class="eyebrow">Exceptions only</p><h3 id="alerts-heading">Alerts</h3></div><span class="badge alert">4 open</span></div>
+        <div class="alert-list lean-alerts">
+          <article><span class="severity high">High</span><strong>PRS-12 breakdown</strong><p>Reassign press work.</p></article>
+          <article><span class="severity high">High</span><strong>MAT-442 shortage</strong><p>Expedite or substitute.</p></article>
+          <article><span class="severity medium">Medium</span><strong>Operator absence</strong><p>CNC coverage gap.</p></article>
+          <article><span class="severity medium">Medium</span><strong>WO-1057 delay risk</strong><p>Apply recommended bundle.</p></article>
+        </div>
+      </section>
+
+      <section class="view" id="admin" aria-labelledby="admin-heading">
+        <div class="section-heading"><div><p class="eyebrow">Configuration</p><h3 id="admin-heading">Admin</h3></div><span class="badge neutral">SSO enabled</span></div>
+        <div class="admin-grid">
+          <article class="panel"><h4>Access</h4><p>Supervisor allocates. Planner prioritizes. Operator updates status. Maintenance updates machine health. Material coordinator manages shortages. Plant manager reviews KPIs. Admin manages setup.</p></article>
+          <article class="panel"><h4>Integration</h4><p>ERP/MES-ready for work orders, BOM demand, inventory sync, production confirmations, machine status, and audit events.</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

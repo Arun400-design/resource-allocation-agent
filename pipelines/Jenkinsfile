@@ -1,0 +1,40 @@
+pipeline {
+  agent any
+
+  environment {
+    CI = 'true'
+    BASE_URL = 'http://127.0.0.1:4173'
+  }
+
+  stages {
+    stage('Install') {
+      steps {
+        sh 'npm install'
+        sh 'npx playwright install --with-deps'
+      }
+    }
+
+    stage('Build') {
+      steps {
+        sh 'npm run typecheck'
+      }
+    }
+
+    stage('Execute Tests') {
+      steps {
+        sh 'npm test'
+      }
+      post {
+        always {
+          junit allowEmptyResults: true, testResults: 'test-results/junit/results.xml'
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: 'playwright-report/**, test-results/**, allure-results/**', allowEmptyArchive: true
+    }
+  }
+}
