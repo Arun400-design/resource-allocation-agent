@@ -4,6 +4,8 @@
   "private": true,
   "description": "Playwright automation framework for the Shop Floor Resource Allocation System.",
   "scripts": {
+    "build": "npm run typecheck",
+    "test:static": "node scripts/static-smoke-test.mjs",
     "test": "playwright test",
     "test:simple": "playwright test tests/e2e/simple-shop-floor-allocation.spec.ts",
     "test:ui": "playwright test tests/ui tests/e2e tests/rbac",
